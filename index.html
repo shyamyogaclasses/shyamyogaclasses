@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F6F1">
+  <meta name="description" content="Discover yoga for body, mind and spirit with Shyam Yoga Classes. Explore yoga practices, our community, and a beginner-friendly yoga quiz.">
+  <link rel="icon" type="image/png" sizes="128x128" href="images/shyam-yoga-favicon.png">
+  <link rel="apple-touch-icon" href="images/shyam-yoga-logo.jpeg">
+  <title>Shyam Yoga Classes | Healthy Body, Peaceful Mind</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #262928;
+      --muted: #626d66;
+      --forest: #233d32;
+      --leaf: #58745c;
+      --sage: #e7ece5;
+      --cream: #f8f6f1;
+      --paper: #faf9f5;
+      --clay: #c89b54;
+      --line: #e3e5dc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--clay);
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.14; }
+    h2 { margin-bottom: 18px; font: 500 clamp(2.15rem, 4vw, 3.35rem)/1.12 var(--serif); letter-spacing: -.035em; }
+    .section-intro { max-width: 610px; margin-bottom: 0; color: var(--muted); font-size: 1.04rem; }
+    .section-head { margin-bottom: 42px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-intro { margin-inline: auto; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--forest);
+      color: white;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #19392f; }
+    .button.light { background: var(--paper); color: var(--forest); }
+    .button.light:hover { background: var(--sage); }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(34 59 50 / 8%);
+      background: rgb(255 254 250 / 94%);
+      backdrop-filter: blur(14px);
+    }
+    .nav-row { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--forest); text-decoration: none; }
+    .brand-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .brand-name { display: block; font: 600 1.05rem var(--serif); letter-spacing: .015em; }
+    .brand-note { display: block; color: var(--muted); font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { color: #43584e; font-size: .84rem; font-weight: 650; text-decoration: none; }
+    .nav-links a:hover { color: var(--clay); }
+    .nav-links .nav-cta { padding: 9px 16px; border-radius: 99px; background: var(--forest); color: white; }
+    .menu-button { display: none; border: 0; background: transparent; color: var(--forest); font: inherit; font-size: 1.5rem; cursor: pointer; }
+    .language-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; }
+    .language-switch button { padding: 6px 9px; border: 0; border-radius: 99px; background: transparent; color: var(--forest); font: 700 .75rem var(--sans); cursor: pointer; }
+    .language-switch button[aria-pressed="true"] { background: var(--forest); color: white; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(690px, calc(100svh - 76px));
+      align-items: center;
+      overflow: hidden;
+      background: #35473f url("images/IMG_0001.JPG.jpeg") center 48% / cover no-repeat;
+      color: white;
+    }
+    .hero::before { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgb(20 39 33 / 79%), rgb(20 39 33 / 45%) 48%, rgb(20 39 33 / 8%)); }
+    .hero-content { position: relative; z-index: 1; width: min(700px, 100%); padding-block: 94px; }
+    .hero .eyebrow { color: #e9bd91; }
+    .hero h1 { max-width: 710px; margin-bottom: 22px; font: 500 clamp(3.3rem, 8vw, 6.7rem)/.98 var(--serif); letter-spacing: -.055em; }
+    .hero h1 em { color: #e9bd91; font-weight: 400; }
+    .hero-copy { max-width: 510px; margin-bottom: 30px; color: rgb(255 255 255 / 87%); font-size: clamp(1rem, 1.6vw, 1.14rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-caption { position: absolute; right: 24px; bottom: 20px; color: rgb(255 255 255 / 75%); font-size: .72rem; letter-spacing: .08em; }
+
+    .intro { padding-block: 104px; background: var(--cream); }
+    .intro-grid { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(42px, 8vw, 108px); }
+    .intro-copy p { color: var(--muted); }
+    .intro-copy .lead { color: var(--ink); font: 1.24rem/1.6 var(--serif); }
+    .intro-art { position: relative; }
+    .intro-art img { width: 100%; border-radius: 4px 70px 4px 4px; box-shadow: 16px 18px 0 #e0e6d9; }
+    .intro-art::after { position: absolute; z-index: -1; top: -19px; right: -18px; width: 100px; height: 100px; border: 1px solid #c4cfbb; border-radius: 50%; content: ""; }
+    .mini-note { margin: 17px 0 0; color: var(--muted); font-size: .77rem; }
+
+    .pillars { padding-block: 104px; }
+    .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pillar-card { min-height: 264px; padding: 30px; border: 1px solid var(--line); border-radius: 5px 46px 5px 5px; background: var(--paper); }
+    .pillar-number { display: block; margin-bottom: 28px; color: var(--clay); font: 1rem var(--serif); }
+    .pillar-card h3 { margin-bottom: 12px; font: 500 1.65rem var(--serif); }
+    .pillar-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
+    .pillar-points { display: grid; gap: 8px; margin: 15px 0 0; padding-left: 18px; color: var(--muted); font-size: .87rem; }
+    .pillar-points li::marker { color: var(--clay); }
+
+    .practice { padding-block: 100px; background: var(--sage); }
+    .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 62px; align-items: start; }
+    .benefit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin: 0; padding: 0; list-style: none; }
+    .benefit-list li { padding-top: 15px; border-top: 1px solid #cbd6c4; }
+    .benefit-list strong { display: block; margin-bottom: 5px; font: 500 1.14rem var(--serif); }
+    .benefit-list span { color: var(--muted); font-size: .86rem; }
+    .practice-photo { position: relative; overflow: hidden; min-height: 400px; border-radius: 4px 90px 4px 4px; }
+    .practice-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .practice-photo figcaption { position: absolute; right: 14px; bottom: 14px; left: 14px; padding: 10px 15px; border-radius: 3px; background: rgb(255 254 250 / 90%); font: .9rem var(--serif); }
+    .pose-note { margin: 23px 0 0; color: var(--muted); font-size: .86rem; }
+
+    .eight-limbs { padding-block: 102px; }
+    .limb-diagram { display: block; width: min(100%, 900px); height: auto; margin: 0 auto 36px; }
+    .limb-diagram text { font-family: var(--sans); }
+    .limb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; overflow: hidden; border: 1px solid var(--line); background: var(--line); }
+    .limb { min-height: 185px; padding: 25px; background: var(--paper); }
+    .limb span { display: block; margin-bottom: 10px; color: var(--clay); font: .8rem var(--serif); }
+    .limb h3 { margin-bottom: 6px; font: 500 1.2rem var(--serif); }
+    .limb p { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
+    .limb .practice-example { padding-top: 9px; border-top: 1px solid var(--line); font-size: .81rem; }
+    .philosophy { margin: 26px 0 0; padding: 22px 26px; border-left: 3px solid var(--clay); background: var(--cream); color: #53655b; font-size: .89rem; }
+
+    .routine { padding-block: 96px; background: var(--cream); }
+    .routine-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 80px; }
+    .routine-list { margin: 0; padding: 0; list-style: none; }
+    .routine-list li { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid #dfe1d7; }
+    .routine-list li:first-child { border-top: 1px solid #dfe1d7; }
+    .routine-list span:last-child { color: var(--clay); font-weight: 700; white-space: nowrap; }
+    .routine-tip { margin: 20px 0 0; color: var(--muted); font-size: .88rem; }
+
+    .gallery { padding-block: 100px; }
+    .gallery-carousel { position: relative; max-width: 900px; min-width: 0; margin: 0 auto; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); }
+    .gallery-stage { position: relative; display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; border-radius: 4px; background: var(--sage); }
+    .gallery-stage img { width: 100%; max-width: 100%; min-width: 0; height: auto; max-height: min(70vh, 680px); object-fit: contain; }
+    .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 16px 8px 4px; }
+    .gallery-nav button { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #d5dacd; border-radius: 50%; background: var(--paper); color: var(--forest); font-size: 1.35rem; cursor: pointer; }
+    .gallery-nav button:hover { border-color: var(--forest); background: var(--forest); color: white; }
+    .gallery-count { min-width: 105px; color: var(--muted); font-size: .86rem; text-align: center; }
+    .gallery-caption { margin: 0; color: var(--ink); font: 1.05rem var(--serif); text-align: center; }
+    .gallery-help { margin: 12px 0 0; color: var(--muted); font-size: .79rem; text-align: center; }
+
+    .quiz-section { padding-block: 100px; background: var(--forest); color: white; }
+    .quiz-wrap { display: grid; grid-template-columns: .75fr 1.25fr; align-items: start; gap: 75px; }
+    .quiz-section .eyebrow { color: #e9bd91; }
+    .quiz-section h2 { max-width: 380px; }
+    .quiz-side-copy { max-width: 350px; color: rgb(255 255 255 / 72%); }
+    .quiz-card { padding: clamp(24px, 4vw, 42px); border-radius: 5px 50px 5px 5px; background: var(--paper); color: var(--ink); }
+    .quiz-progress { display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--muted); font-size: .76rem; font-weight: 700; }
+    .progress-track { height: 5px; overflow: hidden; margin-bottom: 25px; border-radius: 5px; background: #e7e9e1; }
+    .progress-fill { width: 25%; height: 100%; border-radius: inherit; background: var(--clay); transition: width .25s ease; }
+    .quiz-card h3 { margin-bottom: 20px; font: 500 1.55rem/1.3 var(--serif); }
+    .answers { display: grid; gap: 10px; }
+    .answer {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .answer:hover, .answer:focus-visible { border-color: var(--leaf); background: #f3f6ef; }
+    .answer:focus-visible, .button:focus-visible, a:focus-visible, .menu-button:focus-visible { outline: 3px solid #d79a73; outline-offset: 3px; }
+    .answer[aria-pressed="true"] { border-color: var(--forest); background: var(--sage); }
+    .quiz-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    .quiz-feedback { min-height: 26px; margin: 15px 0 0; color: var(--muted); font-size: .88rem; }
+    .quiz-result { padding: 12px 0 4px; }
+    .quiz-result strong { display: block; margin-bottom: 10px; font: 500 1.8rem var(--serif); }
+    .quiz-result p { color: var(--muted); }
+    .text-button { padding: 8px; border: 0; background: transparent; color: var(--forest); font: inherit; font-weight: 700; cursor: pointer; }
+    .answer.correct { border-color: #467b4b; background: #e7f2e4; }
+    .answer.incorrect { border-color: #b65b4c; background: #f9e9e5; }
+
+    .closing { padding-block: 100px; text-align: center; }
+    .closing blockquote { max-width: 740px; margin: 0 auto 25px; color: var(--forest); font: clamp(1.7rem, 3.8vw, 3rem)/1.3 var(--serif); }
+    .closing p { color: var(--muted); }
+    .closing .button { margin-top: 10px; }
+    footer { padding-block: 42px; background: #1c392f; color: white; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .footer-brand { font: 500 1.25rem var(--serif); }
+    .footer-tagline { margin: 4px 0 0; color: rgb(255 255 255 / 67%); font-size: .8rem; }
+    .social-links { display: flex; gap: 10px; }
+    .social-links a { padding: 9px 14px; border: 1px solid rgb(255 255 255 / 30%); border-radius: 99px; color: white; font-size: .82rem; text-decoration: none; }
+    .social-links a:hover { background: rgb(255 255 255 / 10%); }
+    .copyright { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 16%); color: rgb(255 255 255 / 57%); font-size: .74rem; }
+    html[lang="hi"] body { font-family: "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif; }
+    html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3, html[lang="hi"] blockquote { font-family: "Nirmala UI", "Noto Sans Devanagari", sans-serif; letter-spacing: 0; }
+
+    @media (max-width: 780px) {
+      .wrap { width: min(100% - 36px, 620px); }
+      .nav-row { min-height: 68px; }
+      .menu-button { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 4px; }
+      .nav-links .nav-cta { margin-top: 6px; text-align: center; }
+      .hero { min-height: 620px; background-position: 58% center; }
+      .hero::before { background: linear-gradient(90deg, rgb(20 39 33 / 78%), rgb(20 39 33 / 44%) 85%); }
+      .hero-content { padding-block: 80px; }
+      .intro-grid, .practice-grid, .routine-grid, .quiz-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .intro, .pillars, .practice, .eight-limbs, .routine, .gallery, .quiz-section, .closing { padding-block: 76px; }
+      .intro-art { max-width: 520px; }
+      .pillar-grid { grid-template-columns: 1fr; }
+      .pillar-card { min-height: 0; }
+      .pillar-number { margin-bottom: 16px; }
+      .practice-photo { min-height: 360px; }
+      .limb-grid { grid-template-columns: repeat(2, 1fr); }
+      .routine-grid { gap: 20px; }
+      .quiz-wrap { gap: 28px; }
+      .quiz-section h2 { max-width: 600px; }
+      .quiz-side-copy { max-width: 540px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand-name { font-size: .97rem; }
+      .hero { min-height: 590px; background-position: 59% center; }
+      .hero h1 { font-size: clamp(3.1rem, 15vw, 4.7rem); }
+      .hero-caption { right: 16px; font-size: .62rem; }
+      .intro-art::after { right: 0; }
+      .section-head { margin-bottom: 30px; }
+      .benefit-list { grid-template-columns: 1fr; gap: 16px; }
+      .limb-grid { grid-template-columns: 1fr 1fr; }
+      .limb { min-height: 155px; padding: 17px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .social-links { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-row wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Shyam Yoga Classes home">
+        <img class="brand-logo" src="images/shyam-yoga-logo.jpeg" alt="">
+        <span><span class="brand-name">Shyam Yoga Classes</span><span class="brand-note">Healthy body · peaceful mind</span></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+      <div class="nav-links" id="primary-navigation">
+        <div class="language-switch" role="group" aria-label="Choose language">
+          <button type="button" data-language="en" aria-pressed="true">English</button>
+          <button type="button" data-language="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+        <a href="#about">Our approach</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#path">Eight limbs</a>
+        <a href="#gallery">Gallery</a>
+        <a class="nav-cta" href="#quiz">Take the quiz <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-content wrap">
+        <p class="eyebrow">A practice for every part of you</p>
+        <h1 id="hero-title">The power<br>of <em>yoga.</em></h1>
+        <p class="hero-copy">Move with care. Breathe with intention. Make space for a healthier body, a quieter mind, and a more connected life.</p>
+        <div class="hero-actions">
+          <a class="button light" href="#about">Discover yoga <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#quiz">Try the yoga quiz</a>
+        </div>
+      </div>
+      <span class="hero-caption">Shyam Yoga Classes · Practice at your own pace</span>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="intro-grid wrap">
+        <div class="intro-copy">
+          <p class="eyebrow">More than movement</p>
+          <h2>Bring body, mind &amp; spirit into harmony.</h2>
+          <p class="lead">Yoga comes from the Sanskrit root <em>yuj</em> — to unite. It is an ancient Indian practice, and a way to build a more thoughtful relationship with yourself.</p>
+          <p>Through postures (asanas), breathing (pranayama), meditation, and everyday choices, yoga offers a practical path to well-being. You don't need to be flexible or experienced to begin. Start where you are, and let your practice grow with you.</p>
+          <p>At Shyam Yoga Classes, our mission is to share yoga, meditation, pranayama, and healthy living in a welcoming community.</p>
+        </div>
+        <div class="intro-art">
+          <img src="images/bgphoto.webp" alt="Shyam Yoga Classes banner introducing yoga, pranayama, meditation and a healthy lifestyle" loading="lazy">
+          <p class="mini-note">Guided by Devendra Sen, founder &amp; teacher.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars" id="benefits">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">Whole-person wellness</p>
+          <h2>Three dimensions. One practice.</h2>
+          <p class="section-intro">Yoga invites us to care for more than the body alone. Each part of the practice supports a different kind of balance.</p>
+        </div>
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <span class="pillar-number">01 — BODY</span>
+            <h3>Move with strength</h3>
+            <p>Move at your own pace and build a more active, attentive relationship with your body.</p>
+            <ul class="pillar-points">
+              <li>Explore flexibility, mobility, posture, and balance.</li>
+              <li>Build strength and coordination with suitable asanas.</li>
+              <li>Regular movement supports circulation and energy use.</li>
+              <li>Gentle movement and relaxation may support digestive comfort and sleep.</li>
+            </ul>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-number">02 — MIND</span>
+            <h3>Make room for calm</h3>
+            <p>Breathwork and meditation help you practise attention, awareness, and relaxation.</p>
+            <ul class="pillar-points">
+              <li>Slow breathing and meditation can support stress management.</li>
+              <li>Mindful movement helps develop focus and body awareness.</li>
+              <li>Notice emotions with patience before reacting.</li>
+              <li>A calming routine may help you prepare for restful sleep.</li>
+            </ul>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-number">03 — SPIRIT</span>
+            <h3>Reconnect within</h3>
+            <p>Spiritual well-being can mean finding self-awareness, inner peace, and a sense of purpose — whatever your beliefs.</p>
+            <ul class="pillar-points">
+              <li>Make space for self-reflection and gratitude.</li>
+              <li>Practise compassion and kindness towards others.</li>
+              <li>Build discipline through small, consistent habits.</li>
+              <li>Bring your thoughts, actions, and values closer together.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice">
+      <div class="practice-grid wrap">
+        <div>
+          <p class="eyebrow">A gentle, steady practice</p>
+          <h2>Small moments can add up.</h2>
+          <p class="section-intro">A regular, comfortable routine can help you build useful habits. Yoga is not a competition; listen to your body and take breaks whenever you need them.</p>
+          <ul class="benefit-list">
+            <li><strong>Strength &amp; balance</strong><span>Practise stability and coordination through mindful poses.</span></li>
+            <li><strong>Mobility &amp; posture</strong><span>Explore comfortable movement and body awareness.</span></li>
+            <li><strong>Breath &amp; focus</strong><span>Slow, steady breathing can support a calmer practice.</span></li>
+            <li><strong>Rest &amp; relaxation</strong><span>Make time to unwind with meditation and Shavasana.</span></li>
+          </ul>
+          <p class="pose-note"><strong>Beginner-friendly poses to explore:</strong> Tadasana, Vrikshasana, Trikonasana, Bhujangasana, Setu Bandhasana, Marjariasana, and a gentle Surya Namaskar.</p>
+        </div>
+        <figure class="practice-photo">
+          <img src="images/IMG_1405.JPG.jpeg" alt="A yoga practitioner practising a gentle backbend outdoors" loading="lazy">
+          <figcaption>Choose a version of each pose that feels steady and comfortable.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="eight-limbs" id="path">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The wider path</p>
+          <h2>Yoga is more than asana.</h2>
+          <p class="section-intro">In Patanjali's Yoga Sutras, the eight limbs describe an interconnected path for living with awareness — from how we treat others to meditation. They are not steps to rush through, but practices that support one another.</p>
+        </div>
+        <svg class="limb-diagram" viewBox="0 0 900 260" role="img" aria-labelledby="limb-diagram-title limb-diagram-description">
+          <title id="limb-diagram-title">The eight limbs of yoga</title>
+          <desc id="limb-diagram-description">Eight connected practices form a complete path: Yama, Niyama, Asana, Pranayama, Pratyahara, Dharana, Dhyana, and Samadhi.</desc>
+          <path d="M92 130 H808 M145 86 L755 174 M145 174 L755 86" fill="none" stroke="#c89b54" stroke-width="2" opacity=".55"/>
+          <circle cx="450" cy="130" r="52" fill="#233d32"/>
+          <text x="450" y="136" fill="#faf9f5" font-size="17" font-weight="700" text-anchor="middle">YOGA</text>
+          <g fill="#faf9f5" stroke="#58745c" stroke-width="2">
+            <circle cx="92" cy="130" r="31"/><circle cx="196" cy="72" r="31"/>
+            <circle cx="348" cy="45" r="31"/><circle cx="552" cy="45" r="31"/>
+            <circle cx="704" cy="72" r="31"/><circle cx="808" cy="130" r="31"/>
+            <circle cx="704" cy="188" r="31"/><circle cx="196" cy="188" r="31"/>
+          </g>
+          <g fill="#233d32" font-size="15" font-weight="700" text-anchor="middle">
+            <text x="92" y="136">1</text><text x="196" y="78">2</text>
+            <text x="348" y="51">3</text><text x="552" y="51">4</text>
+            <text x="704" y="78">5</text><text x="808" y="136">6</text>
+            <text x="704" y="194">7</text><text x="196" y="194">8</text>
+          </g>
+        </svg>
+        <div class="limb-grid">
+          <article class="limb"><span>01 · ETHICAL FOUNDATION</span><h3>Yama</h3><p>Yama guides how we treat others and share the world. Its five values are Ahimsa (non-harming), Satya (truthfulness), Asteya (non-stealing), Brahmacharya (wise use of energy), and Aparigraha (non-possessiveness).</p><p class="practice-example"><strong>In daily life:</strong> choose kindness, speak honestly, and take only what is freely offered.</p></article>
+          <article class="limb"><span>02 · PERSONAL PRACTICE</span><h3>Niyama</h3><p>Niyama turns attention to our relationship with ourselves: Saucha (clarity), Santosha (contentment), Tapas (steady effort), Svadhyaya (self-study), and Ishvara Pranidhana (letting go to something greater than oneself).</p><p class="practice-example"><strong>In daily life:</strong> keep a simple routine, reflect on your choices, and practise gratitude.</p></article>
+          <article class="limb"><span>03 · STEADY POSTURE</span><h3>Asana</h3><p>Asana means a posture that can be held with steadiness and ease. Physical poses develop body awareness, balance, and strength; the aim is attentive practice, not performing the most advanced shape.</p><p class="practice-example"><strong>In daily life:</strong> make each movement comfortable, stable, and appropriate for your body.</p></article>
+          <article class="limb"><span>04 · BREATH &amp; ENERGY</span><h3>Pranayama</h3><p>Pranayama is the mindful regulation of breathing. Gentle breath practices invite us to notice the breath and gradually cultivate a calm, even rhythm without strain.</p><p class="practice-example"><strong>In daily life:</strong> pause for a few natural, unforced breaths when you need to reset.</p></article>
+          <article class="limb"><span>05 · SENSES &amp; ATTENTION</span><h3>Pratyahara</h3><p>Pratyahara is the practice of turning attention inward instead of being pulled in every direction by sights, sounds, and distractions. It creates room to notice our inner experience.</p><p class="practice-example"><strong>In daily life:</strong> take a quiet screen-free moment and observe your breath and surroundings.</p></article>
+          <article class="limb"><span>06 · FOCUSED ATTENTION</span><h3>Dharana</h3><p>Dharana is concentration: choosing an object of attention and gently returning to it. This could be the breath, a simple sound, or a point of focus.</p><p class="practice-example"><strong>In daily life:</strong> give one task your attention instead of multitasking.</p></article>
+          <article class="limb"><span>07 · MEDITATION</span><h3>Dhyana</h3><p>Dhyana is meditation: a steady, sustained flow of awareness. Rather than forcing the mind to be blank, we practise observing experience with patience.</p><p class="practice-example"><strong>In daily life:</strong> sit quietly for a few minutes and notice thoughts without judging them.</p></article>
+          <article class="limb"><span>08 · DEEP ABSORPTION</span><h3>Samadhi</h3><p>Samadhi describes deep meditative absorption and a sense of integration. It is presented as the culmination of the path, not a goal to achieve through force or a measure of personal worth.</p><p class="practice-example"><strong>In daily life:</strong> value moments of wholehearted presence, without chasing a particular experience.</p></article>
+        </div>
+        <p class="philosophy"><strong>Principles to carry with you:</strong> Ahimsa (non-violence), Satya (truthfulness), Asteya (non-stealing), Brahmacharya (wise use of energy), and Aparigraha (non-possessiveness).</p>
+      </div>
+    </section>
+
+    <section class="routine">
+      <div class="routine-grid wrap">
+        <div>
+          <p class="eyebrow">A simple place to start</p>
+          <h2>Your first 40 minutes.</h2>
+          <p class="section-intro">You don't need hours. Try this gentle outline and adjust it to your needs. Beginners can start shorter and build gradually.</p>
+        </div>
+        <div>
+          <ol class="routine-list">
+            <li><span>Arrival, prayer &amp; warm-up</span><span>5 min</span></li>
+            <li><span>Comfortable yoga asanas</span><span>15 min</span></li>
+            <li><span>Breathing practice</span><span>10 min</span></li>
+            <li><span>Meditation</span><span>5 min</span></li>
+            <li><span>Shavasana &amp; relaxation</span><span>5 min</span></li>
+          </ol>
+          <p class="routine-tip">Support your practice with balanced meals, water, regular sleep, time outdoors, and breaks from screens. Practise within your abilities; yoga is not a substitute for medical care.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">Practice together</p>
+          <h2>A community in motion.</h2>
+          <p class="section-intro">A glimpse of yoga practice, shared learning, and moments of stillness with Shyam Yoga Classes.</p>
+        </div>
+        <div class="gallery-carousel">
+          <div class="gallery-stage" id="gallery-stage" role="group" aria-roledescription="carousel" aria-label="Yoga photo gallery" tabindex="0">
+            <img id="gallery-image" src="images/IMG_0001.JPG.jpeg" alt="Yoga practice photo 1" fetchpriority="high">
+          </div>
+          <p class="gallery-caption" id="gallery-caption">Yoga practice, shared together</p>
+          <div class="gallery-nav">
+            <button type="button" id="gallery-previous" aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+            <span class="gallery-count" id="gallery-count" aria-live="polite">Photo 1 of 98</span>
+            <button type="button" id="gallery-next" aria-label="Next photo"><span aria-hidden="true">→</span></button>
+          </div>
+          <p class="gallery-help">Use the arrows to browse the full photo collection.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-wrap wrap">
+        <div>
+          <p class="eyebrow">Pause &amp; play</p>
+          <h2>How much do you know about yoga?</h2>
+          <p class="quiz-side-copy">There are 20 questions in the pool. Each round draws five shuffled questions; try another round for a fresh set. Choose an answer, and you can change it before checking to see the correct answer and explanation.</p>
+        </div>
+        <div class="quiz-card" aria-live="polite">
+          <div class="quiz-progress"><span id="question-count">Question 1 of 5</span><span id="score-count">Score: 0</span></div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+          <div id="quiz-content">
+            <h3 id="question">Loading question…</h3>
+            <div class="answers" id="answers"></div>
+            <div class="quiz-controls">
+              <button class="text-button" id="restart-quiz" type="button">Restart this set</button>
+              <button class="button" id="check-answer" type="button" disabled>Check answer</button>
+              <button class="button" id="next-question" type="button" hidden>Next question</button>
+            </div>
+            <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+          </div>
+          <div class="quiz-result" id="quiz-result" hidden>
+            <strong id="result-score"></strong>
+            <p id="result-message"></p>
+            <button class="button" id="new-quiz" type="button">Take another five questions</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <p class="eyebrow">Healthy body · peaceful mind · positive life</p>
+        <blockquote>“Yoga is not about touching your toes. It is about what you learn on the way down.”</blockquote>
+        <p>Yoga is a personal journey. Let each small, mindful step count.</p>
+        <a class="button" href="https://www.facebook.com/shyamyogaclass/" target="_blank" rel="noopener noreferrer">Connect with Shyam Yoga <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div>
+          <div class="footer-brand">Shyam Yoga Classes</div>
+          <p class="footer-tagline">Healthy Body | Peaceful Mind | Positive Life</p>
+        </div>
+        <nav class="social-links" aria-label="Social media">
+          <a href="https://www.facebook.com/shyamyogaclass/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <a href="https://www.instagram.com/_shyam_yoga_/?hl=af" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </nav>
+      </div>
+      <p class="copyright">© <span id="year"></span> Shyam Yoga Classes. Move mindfully, at your own pace.</p>
+    </div>
+  </footer>
+
+  <script>
+    const hindiText = {
+      "Shyam Yoga Classes | Healthy Body, Peaceful Mind": "श्याम योग कक्षाएँ | स्वस्थ शरीर, शांत मन",
+      "Shyam Yoga Classes": "श्याम योग कक्षाएँ",
+      "Healthy body · peaceful mind": "स्वस्थ शरीर · शांत मन",
+      "Our approach": "हमारी पद्धति",
+      "Benefits": "लाभ",
+      "Eight limbs": "योग के आठ अंग",
+      "Gallery": "चित्रावली",
+      "Take the quiz": "प्रश्नोत्तरी खेलें",
+      "A practice for every part of you": "आपके सम्पूर्ण स्वास्थ्य के लिए योग",
+      "The power": "योग",
+      "of": "की",
+      "yoga.": "शक्ति।",
+      "Move with care. Breathe with intention. Make space for a healthier body, a quieter mind, and a more connected life.": "सजग होकर चलें, ध्यान से साँस लें। स्वस्थ शरीर, शांत मन और अपने भीतर बेहतर जुड़ाव के लिए जगह बनाएँ।",
+      "Discover yoga": "योग को जानें",
+      "Try the yoga quiz": "योग प्रश्नोत्तरी आज़माएँ",
+      "Shyam Yoga Classes · Practice at your own pace": "श्याम योग कक्षाएँ · अपनी सहज गति से अभ्यास करें",
+      "More than movement": "सिर्फ़ व्यायाम से बढ़कर",
+      "Bring body, mind & spirit into harmony.": "शरीर, मन और आत्मा में संतुलन लाएँ।",
+      "Yoga comes from the Sanskrit root": "योग शब्द संस्कृत की धातु",
+      "yuj": "‘युज्’",
+      "— to unite. It is an ancient Indian practice, and a way to build a more thoughtful relationship with yourself.": "से बना है, जिसका अर्थ है ‘जुड़ना’। यह भारत की प्राचीन साधना है, जो स्वयं को बेहतर समझने में मदद करती है।",
+      "Through postures (asanas), breathing (pranayama), meditation, and everyday choices, yoga offers a practical path to well-being. You don't need to be flexible or experienced to begin. Start where you are, and let your practice grow with you.": "आसन, प्राणायाम, ध्यान और रोज़मर्रा की सजग आदतों के माध्यम से योग बेहतर जीवन की एक व्यावहारिक राह दिखाता है। शुरुआत करने के लिए न तो बहुत लचीला होना ज़रूरी है, न ही पहले से अनुभव होना। जहाँ हैं, वहीं से सहज शुरुआत करें और अभ्यास को धीरे-धीरे आगे बढ़ाएँ।",
+      "At Shyam Yoga Classes, our mission is to share yoga, meditation, pranayama, and healthy living in a welcoming community.": "श्याम योग कक्षाओं का उद्देश्य एक आत्मीय समुदाय में योग, ध्यान, प्राणायाम और स्वस्थ जीवनशैली का ज्ञान साझा करना है।",
+      "Guided by Devendra Sen, founder & teacher.": "संस्थापक एवं शिक्षक देवेंद्र सेन के मार्गदर्शन में।",
+      "Whole-person wellness": "समग्र स्वास्थ्य",
+      "Three dimensions. One practice.": "तीन आयाम, एक साधना।",
+      "Yoga invites us to care for more than the body alone. Each part of the practice supports a different kind of balance.": "योग हमें केवल शरीर ही नहीं, बल्कि अपने सम्पूर्ण अस्तित्व की देखभाल करना सिखाता है। इसका हर पहलू जीवन में अलग तरह का संतुलन लाता है।",
+      "01 — BODY": "०१ — शरीर",
+      "Move with strength": "सामर्थ्य के साथ आगे बढ़ें",
+      "Move at your own pace and build a more active, attentive relationship with your body.": "अपनी सहज गति से अभ्यास करें और शरीर के प्रति जागरूकता व सक्रियता बढ़ाएँ।",
+      "Explore flexibility, mobility, posture, and balance.": "लचीलेपन, गतिशीलता, सही मुद्रा और संतुलन पर काम करें।",
+      "Build strength and coordination with suitable asanas.": "उपयुक्त आसनों से शक्ति और शरीर का तालमेल बढ़ाएँ।",
+      "Regular movement supports circulation and energy use.": "नियमित हलचल रक्तसंचार और ऊर्जा के उपयोग में सहायक होती है।",
+      "Gentle movement and relaxation may support digestive comfort and sleep.": "हल्का अभ्यास और विश्राम पाचन को सहज बनाने तथा नींद की गुणवत्ता में सहायक हो सकते हैं।",
+      "02 — MIND": "०२ — मन",
+      "Make room for calm": "मन को शांति दें",
+      "Breathwork and meditation help you practise attention, awareness, and relaxation.": "श्वास अभ्यास और ध्यान से एकाग्रता, सजगता और विश्राम का अभ्यास होता है।",
+      "Slow breathing and meditation can support stress management.": "धीमी साँस और ध्यान तनाव को संभालने में सहायक हो सकते हैं।",
+      "Mindful movement helps develop focus and body awareness.": "सजग होकर किया गया अभ्यास एकाग्रता और शारीरिक जागरूकता बढ़ाता है।",
+      "Notice emotions with patience before reacting.": "प्रतिक्रिया देने से पहले अपनी भावनाओं को धैर्य से समझें।",
+      "A calming routine may help you prepare for restful sleep.": "शांत दिनचर्या सुकूनभरी नींद की तैयारी में मदद कर सकती है।",
+      "03 — SPIRIT": "०३ — आत्मिक स्वास्थ्य",
+      "Reconnect within": "अपने भीतर से जुड़ें",
+      "Spiritual well-being can mean finding self-awareness, inner peace, and a sense of purpose — whatever your beliefs.": "आत्मिक स्वास्थ्य का अर्थ है स्वयं को समझना, भीतर शांति पाना और जीवन में उद्देश्य खोजना—चाहे आपकी मान्यताएँ कुछ भी हों।",
+      "Make space for self-reflection and gratitude.": "आत्मचिंतन और कृतज्ञता के लिए समय निकालें।",
+      "Practise compassion and kindness towards others.": "दूसरों के प्रति करुणा और दयालुता अपनाएँ।",
+      "Build discipline through small, consistent habits.": "छोटी और नियमित आदतों से अनुशासन विकसित करें।",
+      "Bring your thoughts, actions, and values closer together.": "अपने विचारों, कर्मों और मूल्यों में सामंजस्य लाएँ।",
+      "A gentle, steady practice": "सहज और नियमित अभ्यास",
+      "Small moments can add up.": "छोटे कदम भी बड़ा बदलाव ला सकते हैं।",
+      "A regular, comfortable routine can help you build useful habits. Yoga is not a competition; listen to your body and take breaks whenever you need them.": "सहज और नियमित दिनचर्या अच्छी आदतें बनाने में मदद कर सकती है। योग कोई प्रतियोगिता नहीं है—अपने शरीर की सुनें और ज़रूरत पड़ने पर विराम लें।",
+      "Strength & balance": "शक्ति और संतुलन",
+      "Practise stability and coordination through mindful poses.": "सजग आसनों से स्थिरता और तालमेल का अभ्यास करें।",
+      "Mobility & posture": "गतिशीलता और मुद्रा",
+      "Explore comfortable movement and body awareness.": "आरामदायक गति और शरीर की समझ विकसित करें।",
+      "Breath & focus": "श्वास और एकाग्रता",
+      "Slow, steady breathing can support a calmer practice.": "धीमी और सहज साँस अभ्यास को शांत बना सकती है।",
+      "Rest & relaxation": "विश्राम और शांति",
+      "Make time to unwind with meditation and Shavasana.": "ध्यान और शवासन के साथ तन-मन को विश्राम दें।",
+      "Beginner-friendly poses to explore:": "शुरुआत के लिए उपयुक्त आसन:",
+      "Tadasana, Vrikshasana, Trikonasana, Bhujangasana, Setu Bandhasana, Marjariasana, and a gentle Surya Namaskar.": "ताड़ासन, वृक्षासन, त्रिकोणासन, भुजंगासन, सेतु बंधासन, मार्जरीआसन और सरल सूर्य नमस्कार।",
+      "Choose a version of each pose that feels steady and comfortable.": "हर आसन का वही रूप चुनें जिसमें आप स्थिर और सहज महसूस करें।",
+      "The wider path": "योग का व्यापक मार्ग",
+      "Yoga is more than asana.": "योग केवल आसन तक सीमित नहीं है।",
+      "In Patanjali's Yoga Sutras, the eight limbs describe an interconnected path for living with awareness — from how we treat others to meditation. They are not steps to rush through, but practices that support one another.": "पतंजलि के योगसूत्रों में बताए गए आठ अंग जागरूक जीवन का एक-दूसरे से जुड़ा मार्ग हैं—दूसरों के साथ हमारे व्यवहार से लेकर ध्यान तक। इन्हें जल्दबाज़ी में पूरा करने के चरण नहीं, बल्कि एक-दूसरे को सहारा देने वाले अभ्यास समझें।",
+      "The eight limbs of yoga": "योग के आठ परस्पर जुड़े अंग",
+      "Eight connected practices form a complete path: Yama, Niyama, Asana, Pranayama, Pratyahara, Dharana, Dhyana, and Samadhi.": "आठ परस्पर जुड़े अभ्यास मिलकर एक सम्पूर्ण मार्ग बनाते हैं: यम, नियम, आसन, प्राणायाम, प्रत्याहार, धारणा, ध्यान और समाधि।",
+      "YOGA": "योग",
+      "01 · ETHICAL FOUNDATION": "०१ · नैतिक आधार",
+      "Yama": "यम",
+      "Yama guides how we treat others and share the world. Its five values are Ahimsa (non-harming), Satya (truthfulness), Asteya (non-stealing), Brahmacharya (wise use of energy), and Aparigraha (non-possessiveness).": "यम दूसरों के साथ हमारे व्यवहार और संसार के प्रति हमारी ज़िम्मेदारी का मार्गदर्शन करता है। इसके पाँच मूल्य हैं—अहिंसा (किसी को हानि न पहुँचाना), सत्य (सच्चाई), अस्तेय (चोरी न करना), ब्रह्मचर्य (ऊर्जा का विवेकपूर्ण उपयोग) और अपरिग्रह (अनावश्यक संग्रह से बचना)।",
+      "In daily life:": "रोज़मर्रा में:",
+      "choose kindness, speak honestly, and take only what is freely offered.": "दयालु रहें, सच बोलें और केवल वही लें जो आपको स्वेच्छा से दिया जाए।",
+      "02 · PERSONAL PRACTICE": "०२ · व्यक्तिगत साधना",
+      "Niyama": "नियम",
+      "Niyama turns attention to our relationship with ourselves: Saucha (clarity), Santosha (contentment), Tapas (steady effort), Svadhyaya (self-study), and Ishvara Pranidhana (letting go to something greater than oneself).": "नियम स्वयं के साथ हमारे संबंध पर ध्यान देता है: शौच (स्वच्छता), संतोष (संतुष्टि), तप (निरंतर प्रयास), स्वाध्याय (आत्म-अध्ययन) और ईश्वर-प्रणिधान (अपने से बड़ी सत्ता के प्रति समर्पण)।",
+      "keep a simple routine, reflect on your choices, and practise gratitude.": "सरल दिनचर्या अपनाएँ, अपने निर्णयों पर विचार करें और कृतज्ञता का अभ्यास करें।",
+      "03 · STEADY POSTURE": "०३ · स्थिर आसन",
+      "Asana": "आसन",
+      "Asana means a posture that can be held with steadiness and ease. Physical poses develop body awareness, balance, and strength; the aim is attentive practice, not performing the most advanced shape.": "आसन ऐसी शारीरिक स्थिति है जिसमें स्थिरता और सहजता बनी रहे। आसन शरीर की समझ, संतुलन और शक्ति बढ़ाते हैं। उद्देश्य कठिन मुद्रा दिखाना नहीं, बल्कि सजगता से अभ्यास करना है।",
+      "make each movement comfortable, stable, and appropriate for your body.": "हर गति को सहज, स्थिर और अपने शरीर के अनुकूल रखें।",
+      "04 · BREATH & ENERGY": "०४ · श्वास और ऊर्जा",
+      "Pranayama": "प्राणायाम",
+      "Pranayama is the mindful regulation of breathing. Gentle breath practices invite us to notice the breath and gradually cultivate a calm, even rhythm without strain.": "प्राणायाम श्वास को सजगता से साधने का अभ्यास है। सरल श्वास अभ्यास हमें बिना ज़ोर लगाए साँस पर ध्यान देना और धीरे-धीरे शांत, समान लय विकसित करना सिखाते हैं।",
+      "pause for a few natural, unforced breaths when you need to reset.": "जब मन को ठहराव चाहिए, कुछ सहज और बिना ज़ोर वाली साँसें लें।",
+      "05 · SENSES & ATTENTION": "०५ · इंद्रियाँ और ध्यान",
+      "Pratyahara": "प्रत्याहार",
+      "Pratyahara is the practice of turning attention inward instead of being pulled in every direction by sights, sounds, and distractions. It creates room to notice our inner experience.": "प्रत्याहार का अभ्यास बाहरी दृश्यों, आवाज़ों और भटकावों से ध्यान हटाकर भीतर की ओर ले जाता है। इससे अपने अनुभवों को समझने की जगह मिलती है।",
+      "take a quiet screen-free moment and observe your breath and surroundings.": "कुछ समय स्क्रीन से दूर शांत बैठें और अपनी साँस व आसपास के वातावरण को महसूस करें।",
+      "06 · FOCUSED ATTENTION": "०६ · एकाग्रता",
+      "Dharana": "धारणा",
+      "Dharana is concentration: choosing an object of attention and gently returning to it. This could be the breath, a simple sound, or a point of focus.": "धारणा एकाग्रता का अभ्यास है—ध्यान का एक केंद्र चुनना और मन भटके तो उसे धीरे से वहीं वापस लाना। यह श्वास, कोई सरल ध्वनि या कोई बिंदु हो सकता है।",
+      "give one task your attention instead of multitasking.": "एक साथ कई काम करने के बजाय एक समय में एक काम पर ध्यान दें।",
+      "07 · MEDITATION": "०७ · ध्यान",
+      "Dhyana": "ध्यान",
+      "Dhyana is meditation: a steady, sustained flow of awareness. Rather than forcing the mind to be blank, we practise observing experience with patience.": "ध्यान जागरूकता का निरंतर और सहज प्रवाह है। मन को ज़बरदस्ती खाली करने के बजाय, हम धैर्यपूर्वक अपने अनुभवों को देखना सीखते हैं।",
+      "sit quietly for a few minutes and notice thoughts without judging them.": "कुछ मिनट शांत बैठें और विचारों को बिना परखे आते-जाते देखें।",
+      "08 · DEEP ABSORPTION": "०८ · गहन एकाग्रता",
+      "Samadhi": "समाधि",
+      "Samadhi describes deep meditative absorption and a sense of integration. It is presented as the culmination of the path, not a goal to achieve through force or a measure of personal worth.": "समाधि ध्यान की गहन अवस्था और आंतरिक एकत्व का अनुभव है। इसे मार्ग की परिपक्वता के रूप में समझें—ज़ोर लगाकर पाने का लक्ष्य या व्यक्तिगत योग्यता का पैमाना नहीं।",
+      "value moments of wholehearted presence, without chasing a particular experience.": "किसी खास अनुभव के पीछे भागे बिना, पूरी सजगता के उन पलों को महत्व दें।",
+      "Principles to carry with you:": "जीवन में अपनाने योग्य सिद्धांत:",
+      "Ahimsa (non-violence), Satya (truthfulness), Asteya (non-stealing), Brahmacharya (wise use of energy), and Aparigraha (non-possessiveness).": "अहिंसा (हिंसा न करना), सत्य (सच्चाई), अस्तेय (चोरी न करना), ब्रह्मचर्य (ऊर्जा का संयमित उपयोग) और अपरिग्रह (अनावश्यक संग्रह न करना)।",
+      "A simple place to start": "शुरुआत का सरल तरीका",
+      "Your first 40 minutes.": "आपके पहले ४० मिनट।",
+      "You don't need hours. Try this gentle outline and adjust it to your needs. Beginners can start shorter and build gradually.": "अभ्यास के लिए घंटों की ज़रूरत नहीं। इस सरल दिनचर्या को अपनी ज़रूरत के अनुसार अपनाएँ। शुरुआत कम समय से करें और धीरे-धीरे बढ़ाएँ।",
+      "Arrival, prayer & warm-up": "शुरुआत, प्रार्थना और वार्म-अप",
+      "Comfortable yoga asanas": "सहज योगासन",
+      "Breathing practice": "श्वास अभ्यास",
+      "Meditation": "ध्यान",
+      "Shavasana & relaxation": "शवासन और विश्राम",
+      "Support your practice with balanced meals, water, regular sleep, time outdoors, and breaks from screens. Practise within your abilities; yoga is not a substitute for medical care.": "संतुलित भोजन, पर्याप्त पानी, नियमित नींद, प्रकृति में समय और स्क्रीन से विराम लेकर अपने अभ्यास को सहारा दें। अपनी क्षमता के अनुसार अभ्यास करें; योग चिकित्सा का विकल्प नहीं है।",
+      "Practice together": "साथ मिलकर अभ्यास",
+      "A community in motion.": "अभ्यास से जुड़ता समुदाय।",
+      "A glimpse of yoga practice, shared learning, and moments of stillness with Shyam Yoga Classes.": "श्याम योग कक्षाओं के अभ्यास, साझा सीख और शांत पलों की एक झलक।",
+      "Yoga practice, shared together": "साथ मिलकर योग का अभ्यास",
+      "Photo": "तस्वीर",
+      "Use the arrows to browse the full photo collection.": "तीरों वाले बटन दबाकर पूरा फोटो संग्रह देखें।",
+      "Pause & play": "सीखें और खेलें",
+      "How much do you know about yoga?": "योग के बारे में आप कितना जानते हैं?",
+      "There are 20 questions in the pool. Each round draws five shuffled questions; try another round for a fresh set. Choose an answer, and you can change it before checking to see the correct answer and explanation.": "इस प्रश्नोत्तरी में कुल २० प्रश्न हैं। हर बार पाँच अलग-अलग प्रश्न मिलेंगे; अगली बार नया समूह आज़माएँ। उत्तर चुनने के बाद जाँचने से पहले उसे बदल सकते हैं। जाँचने पर सही उत्तर और उसका कारण भी दिखाई देगा।",
+      "Question": "प्रश्न",
+      "Score": "अंक",
+      "Loading question…": "प्रश्न लोड हो रहा है…",
+      "Restart this set": "इन्हीं प्रश्नों से फिर शुरू करें",
+      "Check answer": "उत्तर जाँचें",
+      "Next question": "अगला प्रश्न",
+      "Choose an answer": "एक उत्तर चुनें",
+      "See my result": "परिणाम देखें",
+      "Quiz complete": "प्रश्नोत्तरी पूरी हुई",
+      "Take another five questions": "अगले पाँच प्रश्न खेलें",
+      "Healthy body · peaceful mind · positive life": "स्वस्थ शरीर · शांत मन · सकारात्मक जीवन",
+      "“Yoga is not about touching your toes. It is about what you learn on the way down.”": "“योग का अर्थ केवल पैर के अंगूठे तक पहुँचना नहीं; उस ओर बढ़ते हुए जो सीखते हैं, वही योग है।”",
+      "Yoga is a personal journey. Let each small, mindful step count.": "योग हर व्यक्ति की अपनी यात्रा है। सजगता से उठाया हर छोटा कदम मायने रखता है।",
+      "Connect with Shyam Yoga": "श्याम योग से जुड़ें",
+      "Healthy Body | Peaceful Mind | Positive Life": "स्वस्थ शरीर | शांत मन | सकारात्मक जीवन",
+      "Facebook ↗": "फ़ेसबुक ↗",
+      "Instagram ↗": "इंस्टाग्राम ↗",
+      "Shyam Yoga Classes. Move mindfully, at your own pace.": "श्याम योग कक्षाएँ। सजगता से, अपनी सहज गति पर अभ्यास करें।",
+      "Main navigation": "मुख्य नेविगेशन",
+      "Choose language": "भाषा चुनें",
+      "Shyam Yoga Classes home": "श्याम योग कक्षाएँ — मुख्य पृष्ठ",
+      "Social media": "सोशल मीडिया",
+      "Yoga photo gallery": "योग फ़ोटो स्लाइड शो",
+      "carousel": "स्लाइड शो",
+      "Previous photo": "पिछली तस्वीर",
+      "Next photo": "अगली तस्वीर",
+      "Close navigation": "नेविगेशन बंद करें",
+      "Open navigation": "नेविगेशन खोलें",
+      "Shyam Yoga Classes banner introducing yoga, pranayama, meditation and a healthy lifestyle": "श्याम योग कक्षाओं का बैनर: योग, प्राणायाम, ध्यान और स्वस्थ जीवनशैली",
+      "A yoga practitioner practising a gentle backbend outdoors": "प्रकृति के बीच हल्का पीछे झुकने वाला योगासन करते साधक"
+    };
+
+    const quizQuestions = [
+      { question: ["What does the Sanskrit root “yuj,” the origin of the word yoga, mean?", "संस्कृत धातु “युज्”, जिससे योग शब्द बना है, उसका क्या अर्थ है?"], options: [["To unite or connect", "To compete", "To stretch quickly"], ["जोड़ना या एक करना", "प्रतिस्पर्धा करना", "तेज़ी से खिंचाव करना"]], answer: 0, fact: ["Yoga is often understood as a practice of union or connection.", "योग का अर्थ जुड़ाव या एकत्व की साधना भी समझा जाता है।"] },
+      { question: ["Which practice focuses on awareness and regulation of the breath?", "श्वास के प्रति सजगता और उसके नियमन से कौन-सा अभ्यास जुड़ा है?"], options: [["Asana", "Pranayama", "Pratyahara"], ["आसन", "प्राणायाम", "प्रत्याहार"]], answer: 1, fact: ["Pranayama is the limb of yoga concerned with the breath.", "प्राणायाम योग का वह अंग है जिसमें श्वास का सजग अभ्यास किया जाता है।"] },
+      { question: ["How many limbs are described in Patanjali’s Ashtanga Yoga?", "पतंजलि के अष्टांग योग में कितने अंग बताए गए हैं?"], options: [["Four", "Six", "Eight"], ["चार", "छह", "आठ"]], answer: 2, fact: ["Ashtanga means eight limbs — a path that extends beyond postures.", "अष्टांग का अर्थ है आठ अंग—योग का मार्ग केवल आसनों तक सीमित नहीं है।"] },
+      { question: ["What is the best approach for a beginner starting yoga?", "योग शुरू करने वाले व्यक्ति के लिए सबसे अच्छा तरीका क्या है?"], options: [["Push through discomfort", "Move at a comfortable pace and listen to your body", "Try advanced poses first"], ["असहजता होने पर भी ज़ोर लगाते रहें", "सहज गति से करें और शरीर के संकेत सुनें", "पहले कठिन आसन आज़माएँ"]], answer: 1, fact: ["Yoga is a personal practice. Begin gently and adapt poses to your needs.", "योग व्यक्तिगत अभ्यास है। सहज शुरुआत करें और आसनों को अपनी ज़रूरत के अनुसार ढालें।"] },
+      { question: ["What does Ahimsa, a principle of Yama, encourage?", "यम का सिद्धांत अहिंसा हमें क्या सिखाता है?"], options: [["Non-harming and kindness", "Collecting more possessions", "Competing with others"], ["अहिंसा और दयालुता", "अधिक वस्तुएँ इकट्ठा करना", "दूसरों से प्रतिस्पर्धा करना"]], answer: 0, fact: ["Ahimsa means non-violence or non-harming in thought, word, and action.", "अहिंसा का अर्थ है विचार, वाणी और कर्म से किसी को हानि न पहुँचाना।"] },
+      { question: ["Which of the eight limbs describes ethical principles for how we treat others?", "दूसरों के प्रति हमारे व्यवहार के नैतिक सिद्धांत किस अंग में आते हैं?"], options: [["Yama", "Asana", "Dhyana"], ["यम", "आसन", "ध्यान"]], answer: 0, fact: ["Yama includes principles such as non-harming, truthfulness, and non-stealing.", "यम में अहिंसा, सत्य और अस्तेय जैसे सिद्धांत शामिल हैं।"] },
+      { question: ["What is the purpose of Asana in the eight-limbed path?", "अष्टांग मार्ग में आसन का उद्देश्य क्या है?"], options: [["Steady, comfortable posture", "Withdrawing from all relationships", "Memorising a text"], ["स्थिर और सहज शारीरिक स्थिति", "सभी संबंधों से दूर होना", "किसी ग्रंथ को याद करना"]], answer: 0, fact: ["Asana develops steadiness and ease; it is one part of a broader yoga practice.", "आसन स्थिरता और सहजता विकसित करता है; यह व्यापक योग साधना का एक अंग है।"] },
+      { question: ["Which limb includes personal observances such as contentment and self-study?", "संतोष और स्वाध्याय जैसे व्यक्तिगत नियम किस अंग में आते हैं?"], options: [["Niyama", "Pratyahara", "Samadhi"], ["नियम", "प्रत्याहार", "समाधि"]], answer: 0, fact: ["Niyama includes practices such as Saucha, Santosha, Tapas, and Svadhyaya.", "नियम में शौच, संतोष, तप और स्वाध्याय जैसे अभ्यास आते हैं।"] },
+      { question: ["What does Pratyahara describe?", "प्रत्याहार का क्या अर्थ है?"], options: [["Turning attention inward from sensory distractions", "A standing posture", "A breathing count"], ["इंद्रियों के भटकाव से ध्यान हटाकर भीतर की ओर लाना", "खड़े होकर किया जाने वाला आसन", "साँसों की गिनती"]], answer: 0, fact: ["Pratyahara is the inward turning of attention from external distractions.", "प्रत्याहार बाहरी भटकावों से ध्यान को भीतर की ओर मोड़ने का अभ्यास है।"] },
+      { question: ["What is Dharana?", "धारणा क्या है?"], options: [["Focused attention", "A full night of sleep", "A type of meal"], ["एकाग्रता", "पूरी रात की नींद", "भोजन का एक प्रकार"]], answer: 0, fact: ["Dharana is concentration: choosing a focus and gently returning attention to it.", "धारणा एकाग्रता है—ध्यान का केंद्र चुनना और मन भटके तो उसे वापस लाना।"] },
+      { question: ["Which limb is commonly translated as meditation?", "किस अंग का सामान्य अर्थ ध्यान है?"], options: [["Dhyana", "Yama", "Asana"], ["ध्यान", "यम", "आसन"]], answer: 0, fact: ["Dhyana is sustained meditative awareness.", "ध्यान जागरूकता को निरंतर बनाए रखने का अभ्यास है।"] },
+      { question: ["In the eight limbs, what does Samadhi refer to?", "अष्टांग योग में समाधि किस अवस्था को दर्शाती है?"], options: [["Deep meditative absorption", "A warm-up sequence", "A moral guideline"], ["ध्यान की गहन एकाग्र अवस्था", "वार्म-अप का क्रम", "नैतिक आचरण का नियम"]], answer: 0, fact: ["Samadhi is described as deep meditative absorption and integration.", "समाधि को ध्यान की गहन अवस्था और आंतरिक एकत्व के रूप में समझाया गया है।"] },
+      { question: ["Which pose name means Tree Pose?", "वृक्षासन का अंग्रेज़ी नाम क्या है?"], options: [["Vrikshasana", "Tadasana", "Shavasana"], ["वृक्षासन", "ताड़ासन", "शवासन"]], answer: 0, fact: ["Vriksha means tree; Vrikshasana is a standing balance pose.", "‘वृक्ष’ का अर्थ पेड़ है; वृक्षासन खड़े होकर किया जाने वाला संतुलन का आसन है।"] },
+      { question: ["Which pose is commonly used for final relaxation?", "अभ्यास के अंत में विश्राम के लिए कौन-सा आसन किया जाता है?"], options: [["Shavasana", "Trikonasana", "Vrikshasana"], ["शवासन", "त्रिकोणासन", "वृक्षासन"]], answer: 0, fact: ["Shavasana is a restful pose often practised at the end of a session.", "शवासन विश्राम का आसन है, जिसे अक्सर अभ्यास के अंत में किया जाता है।"] },
+      { question: ["Anulom Vilom is a gentle practice involving what?", "अनुलोम-विलोम में किसका सहज अभ्यास किया जाता है?"], options: [["Alternate-nostril breathing", "A standing balance", "A forward fold"], ["बारी-बारी से नासिका द्वारा श्वास लेना", "खड़े होकर संतुलन बनाना", "आगे की ओर झुकना"]], answer: 0, fact: ["Anulom Vilom is a traditional alternate-nostril breathing practice; keep it gentle and unforced.", "अनुलोम-विलोम पारंपरिक नाड़ी-शोधन श्वास अभ्यास है; इसे सहजता से, बिना ज़ोर लगाए करें।"] },
+      { question: ["What is a characteristic of Bhramari Pranayama?", "भ्रामरी प्राणायाम की एक विशेषता क्या है?"], options: [["A soft humming sound while exhaling", "Holding an advanced pose", "Breathing as quickly as possible"], ["साँस छोड़ते समय धीमी गुनगुनाहट", "कठिन आसन को देर तक रोकना", "जितनी तेज़ हो सके साँस लेना"]], answer: 0, fact: ["Bhramari is often practised with a gentle humming sound during exhalation.", "भ्रामरी में अक्सर साँस छोड़ते समय हल्की गुनगुनाहट की जाती है।"] },
+      { question: ["Why include a warm-up before yoga postures?", "योगासन से पहले वार्म-अप क्यों किया जाता है?"], options: [["To prepare the body with gentle movement", "To make the practice competitive", "To replace all breathing practice"], ["शरीर को हल्की गतिविधि से तैयार करने के लिए", "अभ्यास को प्रतियोगिता बनाने के लिए", "श्वास अभ्यास को पूरी तरह हटाने के लिए"]], answer: 0, fact: ["A gentle warm-up helps you ease into movement; stay within a comfortable range.", "हल्का वार्म-अप शरीर को गति के लिए तैयार करता है; सहज सीमा में ही अभ्यास करें।"] },
+      { question: ["How can a beginner build a sustainable yoga habit?", "शुरुआत करने वाला व्यक्ति योग की नियमित आदत कैसे बना सकता है?"], options: [["Start with a short, comfortable routine and practise consistently", "Practise for hours on the first day", "Ignore tiredness and discomfort"], ["कम समय के सहज अभ्यास से शुरुआत कर नियमितता बनाएँ", "पहले ही दिन कई घंटे अभ्यास करें", "थकान और असहजता को अनदेखा करें"]], answer: 0, fact: ["A shorter routine that suits your abilities is easier to sustain and gradually grow.", "अपनी क्षमता के अनुरूप छोटा अभ्यास नियमित करना आसान होता है; समय धीरे-धीरे बढ़ाएँ।"] },
+      { question: ["Does spiritual well-being through yoga require following one religion?", "क्या योग के माध्यम से आत्मिक स्वास्थ्य के लिए किसी एक धर्म को मानना ज़रूरी है?"], options: [["No; it can include self-awareness, compassion, and purpose", "Yes; only one belief is allowed", "Yes; it requires advanced postures"], ["नहीं; इसमें आत्म-जागरूकता, करुणा और उद्देश्य शामिल हो सकते हैं", "हाँ; केवल एक मान्यता स्वीकार्य है", "हाँ; इसके लिए कठिन आसन ज़रूरी हैं"]], answer: 0, fact: ["Spiritual well-being can be personal and does not require belonging to a particular religion.", "आत्मिक स्वास्थ्य व्यक्तिगत हो सकता है; इसके लिए किसी विशेष धर्म से जुड़ना आवश्यक नहीं है।"] },
+      { question: ["What is a mindful way to approach Surya Namaskar?", "सूर्य नमस्कार का सजग अभ्यास कैसे करें?"], options: [["Move with the breath at a pace that feels comfortable", "Rush through the poses while holding your breath", "Continue if you feel pain"], ["सहज गति से, श्वास के साथ तालमेल रखते हुए करें", "साँस रोककर जल्दी-जल्दी आसन करें", "दर्द होने पर भी जारी रखें"]], answer: 0, fact: ["A gentle Surya Namaskar can be adapted; pause or stop if you feel pain or dizziness.", "सरल सूर्य नमस्कार को अपनी क्षमता के अनुसार ढालें; दर्द या चक्कर आए तो रुकें।"] }
+    ];
+
+    const galleryPhotos = [
+      "bgphoto.webp", "IMG_0001.JPG.jpeg", "IMG_0027.JPG.jpeg", "IMG_0028.JPG.jpeg", "IMG_0029.JPG.jpeg",
+      "IMG_0030.JPG.jpeg", "IMG_0043.JPG.jpeg", "IMG_0053.JPG.jpeg", "IMG_0054.JPG.jpeg", "IMG_0056.JPG.jpeg",
+      "IMG_0065.JPG.jpeg", "IMG_0066.JPG.jpeg", "IMG_0067.JPG.jpeg", "IMG_0068.JPG.jpeg", "IMG_1405.JPG.jpeg",
+      "IMG_1406.JPG.jpeg", "IMG_1407.JPG.jpeg", "IMG_1408.JPG.jpeg", "IMG_1409.JPG.jpeg", "IMG_1410.JPG.jpeg",
+      "IMG_1411.JPG.jpeg", "IMG_1412.JPG.jpeg", "IMG_1413.JPG.jpeg", "IMG_1414.JPG.jpeg", "IMG_1415.JPG.jpeg",
+      "IMG_1416.JPG.jpeg", "IMG_1419.JPG.jpeg", "IMG_1420.JPG.jpeg", "IMG_1421.JPG.jpeg", "IMG_1422.JPG.jpeg",
+      "IMG_1423.JPG.jpeg", "IMG_1424.JPG.jpeg", "IMG_1425.JPG.jpeg", "IMG_1426.JPG.jpeg", "IMG_1427.JPG.jpeg",
+      "IMG_1428.JPG.jpeg", "IMG_1429.JPG.jpeg", "IMG_1430.JPG.jpeg", "IMG_1431.JPG.jpeg", "IMG_1432.JPG.jpeg",
+      "IMG_1433.JPG.jpeg", "IMG_1434.JPG.jpeg", "IMG_1435.JPG.jpeg", "IMG_1436.JPG.jpeg", "IMG_1437.JPG.jpeg",
+      "IMG_1438.JPG.jpeg", "IMG_1439.JPG.jpeg", "IMG_1440.JPG.jpeg", "IMG_1441.JPG.jpeg", "IMG_1442.JPG.jpeg",
+      "IMG_1443.JPG.jpeg", "IMG_1444.JPG.jpeg", "IMG_1445.JPG.jpeg", "IMG_1446.JPG.jpeg", "IMG_1447.JPG.jpeg",
+      "IMG_1456.JPG.jpeg", "IMG_1457.JPG.jpeg", "IMG_1458.JPG.jpeg", "IMG_1459.JPG.jpeg", "IMG_1460.JPG.jpeg",
+      "IMG_1461.JPG.jpeg", "IMG_1462.JPG.jpeg", "IMG_1463.JPG.jpeg", "IMG_1464.JPG.jpeg", "IMG_1465.JPG.jpeg",
+      "IMG_1466.JPG.jpeg", "IMG_1467.JPG.jpeg", "IMG_1468.JPG.jpeg", "IMG_1469.JPG.jpeg", "IMG_1470.JPG.jpeg",
+      "IMG_1471.JPG.jpeg", "IMG_1473.JPG.jpeg", "IMG_1474.JPG.jpeg", "IMG_1475.JPG.jpeg", "IMG_1476.JPG.jpeg",
+      "IMG_1477.JPG.jpeg", "IMG_1483.PNG", "IMG_1484.PNG", "IMG_1490.JPG.jpeg", "IMG_1491.JPG.jpeg",
+      "IMG_1492.JPG.jpeg", "IMG_1498.JPG.jpeg", "IMG_1499.JPG.jpeg", "WhatsApp Image 2026-11-22 at 2.17.12 PM.jpeg",
+      "WhatsApp Image 2026-11-22 at 2.17.15 PM.jpeg", "WhatsApp Image 2026-11-23 at 10.16.46 PM.jpeg",
+      "WhatsApp Image 2026-11-23 at 10.17.04 PM.jpeg", "WhatsApp Image 2026-11-23 at 10.17.15 PM.jpeg",
+      "WhatsApp Image 2026-11-23 at 10.17.43 PM.jpeg", "WhatsApp Image 2026-11-23 at 10.18.05 PM.jpeg",
+      "WhatsApp Image 2026-11-23 at 10.19.35 PM.jpeg", "WhatsApp Image 2026-11-23 at 9.47.17 PM.jpeg",
+      "WhatsApp Image 2026-11-24 at 5.50.25 PM.jpeg", "WhatsApp Image 2026-11-24 at 6.02.40 PM.jpeg",
+      "WhatsApp Image 2026-11-24 at 6.05.21 PM.jpeg", "WhatsApp Image 2026-11-24 at 6.06.18 PM.jpeg",
+      "WhatsApp Image 2026-11-24 at 9.29.27 PM.jpeg", "WhatsApp Image 2026-12-14 at 11.12.08 PM.jpeg"
+    ];
+
+    const translate = (text) => currentLanguage === "hi" ? (hindiText[text] || text) : text;
+    let currentLanguage = "en";
+    let questionBag = [];
+    let currentQuestions = [];
+    let questionIndex = 0;
+    let score = 0;
+    let selectedAnswer = null;
+    let answered = false;
+    let quizComplete = false;
+    let galleryIndex = 0;
+
+    const menuButton = document.querySelector(".menu-button");
+    const navigation = document.querySelector("#primary-navigation");
+    const questionElement = document.querySelector("#question");
+    const answersElement = document.querySelector("#answers");
+    const feedbackElement = document.querySelector("#quiz-feedback");
+    const checkButton = document.querySelector("#check-answer");
+    const nextButton = document.querySelector("#next-question");
+    const restartButton = document.querySelector("#restart-quiz");
+    const newQuizButton = document.querySelector("#new-quiz");
+    const resultElement = document.querySelector("#quiz-result");
+    const galleryImage = document.querySelector("#gallery-image");
+    const galleryStage = document.querySelector("#gallery-stage");
+
+    function numberForLanguage(number) {
+      return Number(number).toLocaleString(currentLanguage === "hi" ? "hi-IN" : "en");
+    }
+
+    function shuffle(items) {
+      const shuffled = [...items];
+      for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+      }
+      return shuffled;
+    }
+
+    const textNodes = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest("script, style")) continue;
+      textNodes.push({ node, original: node.data });
+    }
+    const originalAttributes = new WeakMap();
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.title = translate("Shyam Yoga Classes | Healthy Body, Peaceful Mind");
+      document.querySelector('meta[name="description"]').content = language === "hi"
+        ? "श्याम योग कक्षाओं के साथ शरीर, मन और आत्मा के लिए योग को जानें। योग अभ्यास, समुदाय और हिंदी प्रश्नोत्तरी देखें।"
+        : "Discover yoga for body, mind and spirit with Shyam Yoga Classes. Explore yoga practices, our community, and a beginner-friendly yoga quiz.";
+      textNodes.forEach(({ node, original }) => {
+        const leading = original.match(/^\s*/)[0];
+        const trailing = original.match(/\s*$/)[0];
+        const content = original.slice(leading.length, original.length - trailing.length || undefined).replace(/\s+/g, " ");
+        node.data = `${leading}${translate(content)}${trailing}`;
+      });
+      document.querySelectorAll("[aria-label], [aria-roledescription], img[alt]").forEach((element) => {
+        let originals = originalAttributes.get(element);
+        if (!originals) {
+          originals = {
+            ariaLabel: element.getAttribute("aria-label"),
+            roleDescription: element.getAttribute("aria-roledescription"),
+            alt: element.getAttribute("alt")
+          };
+          originalAttributes.set(element, originals);
+        }
+        if (originals.ariaLabel !== null) element.setAttribute("aria-label", translate(originals.ariaLabel));
+        if (originals.roleDescription !== null) element.setAttribute("aria-roledescription", translate(originals.roleDescription));
+        if (originals.alt !== null) element.setAttribute("alt", translate(originals.alt));
+      });
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+      menuButton.setAttribute("aria-label", translate(menuButton.getAttribute("aria-expanded") === "true" ? "Close navigation" : "Open navigation"));
+      if (quizComplete) renderResult();
+      else renderQuestion();
+      renderGallerySlide();
+    }
+
+    function renderGallerySlide() {
+      const photoNumber = galleryIndex + 1;
+      galleryImage.src = `images/${encodeURIComponent(galleryPhotos[galleryIndex])}`;
+      galleryImage.alt = currentLanguage === "hi"
+        ? `श्याम योग कक्षाओं के संग्रह की तस्वीर ${numberForLanguage(photoNumber)}।`
+        : `Photo ${photoNumber} from the Shyam Yoga Classes collection.`;
+      document.querySelector("#gallery-count").textContent = currentLanguage === "hi"
+        ? `तस्वीर ${numberForLanguage(photoNumber)} / ${numberForLanguage(galleryPhotos.length)}`
+        : `Photo ${photoNumber} of ${galleryPhotos.length}`;
+      document.querySelector("#gallery-caption").textContent = translate("Yoga practice, shared together");
+    }
+
+    function moveGallery(amount) {
+      galleryIndex = (galleryIndex + amount + galleryPhotos.length) % galleryPhotos.length;
+      renderGallerySlide();
+    }
+
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", translate(isOpen ? "Open navigation" : "Close navigation"));
+      menuButton.textContent = isOpen ? "☰" : "×";
+      navigation.classList.toggle("open", !isOpen);
+    });
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", translate("Open navigation"));
+        menuButton.textContent = "☰";
+      }
+    });
+    document.querySelector("#gallery-previous").addEventListener("click", () => moveGallery(-1));
+    document.querySelector("#gallery-next").addEventListener("click", () => moveGallery(1));
+    galleryStage.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") { event.preventDefault(); moveGallery(-1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); moveGallery(1); }
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    function renderQuestion() {
+      const question = currentQuestions[questionIndex];
+      questionElement.textContent = question.question[currentLanguage === "hi" ? 1 : 0];
+      answersElement.replaceChildren();
+      question.options[currentLanguage === "hi" ? 1 : 0].forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = option;
+        button.setAttribute("aria-pressed", String(selectedAnswer === index));
+        button.disabled = answered;
+        if (answered && index === question.answer) button.classList.add("correct");
+        if (answered && index === selectedAnswer && selectedAnswer !== question.answer) button.classList.add("incorrect");
+        button.addEventListener("click", () => {
+          if (answered) return;
+          selectedAnswer = index;
+          answersElement.querySelectorAll("button").forEach((answer) => {
+            answer.setAttribute("aria-pressed", String(answer === button));
+          });
+          checkButton.disabled = false;
+        });
+        answersElement.append(button);
+      });
+      document.querySelector("#question-count").textContent = currentLanguage === "hi"
+        ? `प्रश्न ${numberForLanguage(questionIndex + 1)} / ${numberForLanguage(currentQuestions.length)}`
+        : `Question ${questionIndex + 1} of ${currentQuestions.length}`;
+      document.querySelector("#score-count").textContent = currentLanguage === "hi"
+        ? `अंक: ${numberForLanguage(score)} / ${numberForLanguage(currentQuestions.length)}`
+        : `Score: ${score} / ${currentQuestions.length}`;
+      document.querySelector("#progress-fill").style.width = `${((questionIndex + 1) / currentQuestions.length) * 100}%`;
+      feedbackElement.textContent = answered ? feedbackForCurrentQuestion() : "";
+      checkButton.textContent = translate("Check answer");
+      checkButton.disabled = selectedAnswer === null || answered;
+      checkButton.hidden = answered;
+      nextButton.hidden = !answered;
+      nextButton.textContent = translate(questionIndex === currentQuestions.length - 1 ? "See my result" : "Next question");
+      restartButton.textContent = translate("Restart this set");
+      resultElement.hidden = true;
+      document.querySelector("#quiz-content").hidden = false;
+    }
+
+    function feedbackForCurrentQuestion() {
+      const question = currentQuestions[questionIndex];
+      const correctAnswer = question.options[currentLanguage === "hi" ? 1 : 0][question.answer];
+      const fact = question.fact[currentLanguage === "hi" ? 1 : 0];
+      if (selectedAnswer === question.answer) return currentLanguage === "hi" ? `सही उत्तर! ${fact}` : `Correct! ${fact}`;
+      return currentLanguage === "hi"
+        ? `सही उत्तर है: ${correctAnswer}। ${fact}`
+        : `The correct answer is: ${correctAnswer}. ${fact}`;
+    }
+
+    function renderResult() {
+      document.querySelector("#quiz-content").hidden = true;
+      document.querySelector("#question-count").textContent = translate("Quiz complete");
+      document.querySelector("#score-count").textContent = currentLanguage === "hi"
+        ? `अंक: ${numberForLanguage(score)} / ${numberForLanguage(currentQuestions.length)}`
+        : `Score: ${score} / ${currentQuestions.length}`;
+      document.querySelector("#progress-fill").style.width = "100%";
+      document.querySelector("#result-score").textContent = currentLanguage === "hi"
+        ? `${numberForLanguage(currentQuestions.length)} में से ${numberForLanguage(score)} सही उत्तर`
+        : `${score} out of ${currentQuestions.length} correct`;
+      document.querySelector("#result-message").textContent = currentLanguage === "hi"
+        ? (score === currentQuestions.length
+          ? "बहुत बढ़िया! आपको योग की बुनियादी बातें अच्छी तरह समझ में आई हैं।"
+          : score >= 3
+            ? "अच्छी शुरुआत! योग के बारे में जानना और अभ्यास करना जारी रखें।"
+            : "हर शुरुआत जिज्ञासा से होती है। सीखते रहें और फिर से कोशिश करें!")
+        : (score === currentQuestions.length
+          ? "Beautifully done — you know your yoga foundations!"
+          : score >= 3
+            ? "A lovely start — keep exploring your yoga practice."
+            : "Every practice begins with curiosity. Keep learning!");
+      newQuizButton.textContent = translate("Take another five questions");
+      resultElement.hidden = false;
+    }
+
+    function beginNewQuiz() {
+      if (questionBag.length < 5) questionBag = shuffle(quizQuestions);
+      currentQuestions = questionBag.splice(0, 5);
+      questionIndex = 0;
+      score = 0;
+      selectedAnswer = null;
+      answered = false;
+      quizComplete = false;
+      renderQuestion();
+    }
+
+    checkButton.addEventListener("click", () => {
+      if (selectedAnswer === null || answered) return;
+      answered = true;
+      if (selectedAnswer === currentQuestions[questionIndex].answer) score += 1;
+      renderQuestion();
+    });
+    nextButton.addEventListener("click", () => {
+      if (!answered) return;
+      if (questionIndex === currentQuestions.length - 1) {
+        quizComplete = true;
+        renderResult();
+        return;
+      }
+      questionIndex += 1;
+      selectedAnswer = null;
+      answered = false;
+      renderQuestion();
+    });
+    restartButton.addEventListener("click", () => {
+      questionIndex = 0;
+      score = 0;
+      selectedAnswer = null;
+      answered = false;
+      quizComplete = false;
+      renderQuestion();
+    });
+    newQuizButton.addEventListener("click", beginNewQuiz);
+    beginNewQuiz();
+    setLanguage("en");
+  </script>
+</body>
+</html>
